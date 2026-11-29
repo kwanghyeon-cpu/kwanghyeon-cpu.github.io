@@ -216,10 +216,39 @@
     .related .rel-list { gap: 4px; }
     .related a.rel { gap: 4px; height: 24px; padding: 0 7px 0 3px; font-size: 0.72rem; letter-spacing: -0.02em; }
   }
+  /* ===== 압축 목록 + 상세 창 (대화 상자를 지원하는 브라우저에서만, html.compact) ===== */
+  .compact .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .compact .card { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 16px; border-radius: 18px; cursor: pointer; }
+  .compact .card > div { display: block; flex: 1 1 auto; min-width: 0; }
+  .compact .card img { width: 52px; height: 52px; border-radius: 12px; grid-row: auto; }
+  .compact .card h3 { font-size: 1rem; margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .compact .card p { font-size: 0.84rem; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .compact .card .links, .compact .card .related { display: none; }
+  .compact .card .chev { flex-shrink: 0; width: 16px; height: 16px; color: var(--faint); }
+  .compact .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  dialog.sheet { border: 0; padding: 0; background: transparent; color: var(--text); width: min(460px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 48px); overflow: visible; }
+  dialog.sheet::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .sheet-body { position: relative; background: var(--surface); border-radius: 22px; padding: 24px; box-shadow: var(--shadow-hover); max-height: calc(100vh - 48px); overflow-y: auto; }
+  dialog.sheet[open] .sheet-body { animation: sheetIn .28s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes sheetIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  .sheet-head { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; padding-right: 36px; }
+  .sheet-head img { width: 72px; height: 72px; flex-shrink: 0; border-radius: 16px; box-shadow: 0 0 0 1px var(--hairline); }
+  .sheet-head h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .sheet-head .status { font-size: 0.8rem; color: var(--faint); }
+  .sheet .desc { margin: 0; color: var(--muted); font-size: 0.98rem; line-height: 1.55; }
+  .sheet .links { margin-top: 18px; flex-wrap: wrap; }
+  .sheet .related { margin-top: 18px; }
+  .sheet .rel-list { flex-wrap: wrap; }
+  .sheet .related img { width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 1px var(--hairline); flex-shrink: 0; }
+  .sheet-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border: 0; border-radius: 999px; background: var(--chip); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+  .sheet-close:hover { color: var(--text); }
+  .sheet-close svg { width: 16px; height: 16px; }
+  @media (prefers-reduced-motion: reduce) { dialog.sheet[open] .sheet-body { animation: none; } }
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js'); if (window.HTMLDialogElement) document.documentElement.classList.add('compact');</script>
 
 <nav>
   <div class="wrap">
@@ -536,6 +565,72 @@
     }, 3000);
   })();
 
+  // 상세 창: 압축 목록에서 카드를 누르면 설명·버튼·함께 쓰면 좋은 앱을 보여 준다.
+  // 아이콘: Phosphor caret-right-bold, x-bold (Iconify ph, MIT)
+  (function () {
+    if (!document.documentElement.classList.contains('compact')) return;
+    var CHEV = '<svg class="chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m184.49 136.49l-80 80a12 12 0 0 1-17-17L159 128L87.51 56.49a12 12 0 1 1 17-17l80 80a12 12 0 0 1-.02 17"/></svg>';
+    var CLOSE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z"/></svg>';
+    var dlg = document.createElement('dialog');
+    dlg.className = 'sheet';
+    dlg.setAttribute('aria-labelledby', 'sheet-title');
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () {
+      if (/^#app-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    });
+
+    function open(card) {
+      var icon = card.querySelector('img');
+      var links = card.querySelector('.links');
+      var related = card.querySelector('.related');
+      var released = !!card.closest('#released');
+      var body = document.createElement('div');
+      body.className = 'sheet-body';
+      body.innerHTML = '<button class="sheet-close" type="button" aria-label="닫기">' + CLOSE + '</button>' +
+        '<div class="sheet-head"><img alt="" /><div><h3 id="sheet-title"></h3><div class="status"></div></div></div><p class="desc"></p>';
+      body.querySelector('.sheet-head img').src = icon.getAttribute('src');
+      body.querySelector('h3').textContent = card.querySelector('h3').textContent;
+      body.querySelector('.status').textContent = released ? 'Google Play에서 만나요' : '출시 준비 중';
+      body.querySelector('.desc').textContent = card.querySelector('p').textContent;
+      if (links) {
+        var l = links.cloneNode(true);
+        var soon = l.querySelector('.soon');
+        if (soon && l.children.length > 1) soon.remove();   // 상태는 위에 적었으니 버튼만
+        if (l.children.length) body.appendChild(l);
+      }
+      if (related) {
+        var r = related.cloneNode(true);
+        r.querySelectorAll('a.rel').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var t = document.getElementById(a.getAttribute('href').slice(1));
+            if (t) open(t);
+          });
+        });
+        body.appendChild(r);
+      }
+      body.querySelector('.sheet-close').addEventListener('click', function () { dlg.close(); });
+      dlg.replaceChildren(body);
+      if (!dlg.open) dlg.showModal();
+      body.querySelector('.sheet-close').focus();
+      if (card.id) history.replaceState(null, '', '#' + card.id);
+    }
+    window.__openApp = open;
+
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.insertAdjacentHTML('beforeend', CHEV);
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.setAttribute('aria-label', card.querySelector('h3').textContent + ' 자세히 보기');
+      card.addEventListener('click', function (e) { if (!e.target.closest('a')) open(card); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); }
+      });
+    });
+  })();
+
   // 함께 쓰면 좋은 앱: related-apps.json의 묶음을 읽어 카드마다 같은 묶음 앱을 잇는다.
   // 아이콘: Phosphor "puzzle-piece-bold" (Iconify ph, MIT)
   (function () {
@@ -580,6 +675,7 @@
           a.addEventListener('click', function (e) {
             e.preventDefault();
             var t = cards[o];
+            if (window.__openApp) { window.__openApp(t); return; }
             t.classList.add('in');
             t.scrollIntoView({ behavior: 'smooth', block: 'center' });
             t.classList.add('flash');
@@ -589,6 +685,10 @@
         });
         cards[id].querySelector('.links').parentNode.appendChild(row);
       });
+      if (window.__openApp && /^#app-/.test(location.hash)) {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) window.__openApp(target);
+      }
     }).catch(function () { /* 목록을 못 읽으면 카드만 보여 준다 */ });
   })();
 </script>
