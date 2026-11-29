@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<!--
+  공유 미리보기 이미지(og-image.png, 1200×630) 원본.
+  다시 만들기: Chrome으로 이 파일을 1200×630 화면에 열어 캡처합니다.
+    chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=og-image.png og/og-image.html
+  그다음 저장소 루트의 og-image.png를 바꿉니다.
+-->
+<style>
+  @font-face { font-family: "PretendardLocal"; src: local("Pretendard Bold"), local("Pretendard-Bold"); font-weight: 700; }
+  @font-face { font-family: "PretendardLocal"; src: local("Pretendard SemiBold"), local("Pretendard-SemiBold"); font-weight: 600; }
+  @font-face { font-family: "PretendardLocal"; src: local("Pretendard Medium"), local("Pretendard-Medium"); font-weight: 500; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "PretendardLocal", "Pretendard", "Malgun Gothic", sans-serif;
+    color: #f5f5f7;
+    background:
+      radial-gradient(900px 600px at 85% 30%, rgba(41, 151, 255, 0.16), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(255, 255, 255, 0.05), transparent 60%),
+      #0b0b0d;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  .text { position: absolute; left: 84px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+  .logo { width: 116px; filter: invert(1); margin-bottom: 34px; }
+  .eyebrow { font-size: 30px; font-weight: 600; color: #2997ff; letter-spacing: -0.01em; margin-bottom: 8px; }
+  h1 { font-size: 128px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; margin-bottom: 26px; }
+  .lead { font-size: 33px; font-weight: 500; color: #a1a1a6; line-height: 1.42; letter-spacing: -0.015em; }
+  .grid {
+    position: absolute; right: 84px; top: 50%; transform: translateY(-50%) rotate(-6deg);
+    display: grid; grid-template-columns: repeat(4, 92px); gap: 20px;
+  }
+  .grid img { width: 92px; height: 92px; border-radius: 21px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+  .grid img:nth-child(4n+1), .grid img:nth-child(4n+4) { opacity: 0.55; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <img class="logo" src="../brand/kh-company.png" alt="" />
+    <p class="eyebrow">KH Company 프로젝트</p>
+    <h1>한주하나</h1>
+    <p class="lead">일주일에 하나씩, 일상에 소소한 재미와<br />쓸모를 더하는 안드로이드 앱을 만들어요.</p>
+  </div>
+  <div class="grid">
+    <img src="../icons/lanedash.png" alt="" />
+    <img src="../miyong-icon.png" alt="" />
+    <img src="../icons/survivalkit.png" alt="" />
+    <img src="../icons/trifortune.png" alt="" />
+    <img src="../icons/hanmadi.png" alt="" />
+    <img src="../icons/bookfinder.png" alt="" />
+    <img src="../icons/birthdaytwin.png" alt="" />
+    <img src="../icons/ipscout.png" alt="" />
+    <img src="../icons/footprintmap.png" alt="" />
+    <img src="../icons/uselessdamoa.png" alt="" />
+    <img src="../icons/sutra.png" alt="" />
+    <img src="../icons/onepagelife.png" alt="" />
+    <img src="../icons/fivelines.png" alt="" />
+    <img src="../icons/jeolttara.png" alt="" />
+    <img src="../icons/yorijorirun.png" alt="" />
+    <img src="../icons/naite.png" alt="" />
+  </div>
+</body>
+</html>
