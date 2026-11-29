@@ -24,6 +24,7 @@
     --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.10);
   }
   @media (prefers-color-scheme: dark) {
+    .logo { filter: invert(1); }
     :root {
       --bg: #000000;
       --surface: #1c1c1e;
@@ -64,7 +65,13 @@
     border-bottom: 1px solid var(--hairline);
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px; }
-  nav .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; text-decoration: none; }
+  nav .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; text-decoration: none; }
+  /* 회사 로고: 투명 배경의 검은 선 로고. 어두운 화면에서는 흰색으로 뒤집는다 */
+  .logo { display: block; height: auto; }
+  nav .logo { width: 34px; }
+  .hero .logo { width: 88px; margin: 0 auto 18px; }
+  footer .copy { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+  footer .logo { width: 27px; opacity: .7; }
   nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; font-size: 0.82rem; }
   nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
   nav ul a:hover { color: var(--text); }
@@ -204,7 +211,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">KH Company</a>
+    <a class="brand" href="#top"><img class="logo" src="brand/kh-company.png" alt="" width="34" height="20" />KH Company</a>
     <ul>
       <li><a href="#released">출시된 앱</a></li>
       <li><a href="#upcoming">곧 출시</a></li>
@@ -214,6 +221,7 @@
 
 <main id="top" class="wrap">
 <header class="hero reveal">
+  <img class="logo" src="brand/kh-company.png" alt="KH Company 로고" width="88" height="52" />
   <p class="eyebrow">KH Company 프로젝트</p>
   <h1>한주하나</h1>
   <p class="lead">일주일에 하나씩,<br class="br-m"> 일상에 소소한 재미와 쓸모를 더하는<br> 안드로이드 앱을 만들어요.</p>
@@ -481,7 +489,7 @@
     <div><dt>이메일</dt><dd><a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a></dd></div>
     <div><dt>개인정보 보호책임자</dt><dd>김광현</dd></div>
   </dl>
-  <p class="copy">© KH Company · 한주하나</p>
+  <p class="copy"><img class="logo" src="brand/kh-company.png" alt="" width="27" height="16" />© KH Company · 한주하나</p>
 </div></footer>
 
 <script>
