@@ -22,10 +22,10 @@
 </head>
 <body>
 <main>
-<a class="back" href="https://ip-spark.onrender.com/">← IP Spark로 가기</a>
+<a class="back" href="https://ip-spark-848458054369.asia-northeast3.run.app/">← IP Spark로 가기</a>
 <article>
   <h1>IP Spark 개인정보처리방침</h1>
-  <p class="muted">시행일 2026년 11월 29일 · 서비스: IP Spark 웹(ip-spark.onrender.com)과 Android 앱(com.khcompany.ipspark) · 운영: KH Company</p>
+  <p class="muted">시행일 2026년 11월 30일 · 서비스: IP Spark 웹(ip-spark-848458054369.asia-northeast3.run.app)과 Android 앱(com.khcompany.ipspark) · 운영: KH Company</p>
 
   <p>IP Spark(이하 "서비스")는 IP Scout가 정리한 공개 IP 데이터로 부가사업 아이디어를 뽑고, 기획서로 키우고, 보관하는 도구입니다. 서비스에는 회원가입과 로그인이 없으며, 이름·메일 주소·전화번호 같은 정보를 받지 않습니다. 아래는 서비스가 실제로 다루는 정보의 전부입니다.</p>
 
@@ -59,9 +59,10 @@
   <p><b>웹</b>에는 지금 외부 광고가 없고, 자체 안내(IP Scout 소개)와 광고 자리 표시만 있습니다. 웹에 외부 광고를 붙이면 이 방침을 먼저 고쳐 알립니다.</p>
 
   <h2>5. 처리를 맡기는 곳과 국외 이전</h2>
-  <p>서비스를 운영하기 위해 다음 업체의 서버를 씁니다. 모두 국외(주로 미국·싱가포르)에 있으며, 서비스를 쓰는 동안 인터넷으로 전송됩니다.</p>
+  <p>서비스를 운영하기 위해 다음 업체의 서버를 씁니다. 서울 리전을 쓰는 Google Cloud 외에는 국외(주로 미국·싱가포르)에 있으며, 서비스를 쓰는 동안 인터넷으로 전송됩니다.</p>
   <table>
-    <tr><th>Render</th><td>서버 호스팅(싱가포르). 접속 시각, IP 주소, 브라우저 종류 같은 일반 접속 기록을 Render가 자체 기준에 따라 보관합니다.</td></tr>
+    <tr><th>Google Cloud</th><td>서버 호스팅(Cloud Run, 서울 리전)과 비밀 값 보관(Secret Manager). 접속 시각, IP 주소, 브라우저 종류 같은 일반 접속 기록이 Google Cloud 로그에 남으며 운영자가 문제 해결에만 씁니다.</td></tr>
+    <tr><th>Render</th><td>이전 서버 호스팅(싱가포르). 1.0.0 앱을 쓰는 이용자를 위해 잠시 함께 운영하며, 일반 접속 기록을 Render가 자체 기준에 따라 보관합니다. 정리하면 이 줄을 지웁니다.</td></tr>
     <tr><th>GitHub</th><td>보관함과 사용 기록(1번의 가린 값)을 운영자의 비공개 저장소에 저장. 앱이 하루 한 번 "함께 쓰면 좋은 앱" 목록을 GitHub Pages(kwanghyeon-cpu.github.io)에서 받으며, 이때 개인정보는 보내지 않습니다. 이 개인정보처리방침 페이지도 GitHub Pages에서 제공되어 일반 접속 기록만 GitHub에 남습니다.</td></tr>
     <tr><th>Google</th><td>Gemini API(3번), AdMob(4번, 앱만)</td></tr>
     <tr><th>jsDelivr</th><td>웹 글꼴(Pretendard) 제공. 일반 접속 기록만 남습니다.</td></tr>
@@ -96,8 +97,8 @@
       <li>The idea box is shared by all users: anything saved there (ideas, plans, scores, notes) is visible to and editable by everyone. Do not put personal or confidential information in it.</li>
       <li>Idea cards and plans are generated with the Google Gemini API using public IP data and your selected options; no identifying information or notes are sent.</li>
       <li>The Android app shows Google AdMob ads (banner, native, rewarded), which may collect device identifiers, IP address and ad interactions. Consent can be changed in the app's settings. The website currently shows no third-party ads.</li>
-      <li>Service providers: Render (hosting), GitHub (storage), Google (Gemini, AdMob), jsDelivr (web font). Data is processed outside Korea.</li>
-      <li>Contact: <a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a> (KH Company). Effective November 29, 2026.</li>
+      <li>Service providers: Google Cloud Run in Seoul (hosting; the old Render server runs briefly for app 1.0.0), GitHub (storage), Google (Gemini, AdMob), jsDelivr (web font). Data is processed outside Korea.</li>
+      <li>Contact: <a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a> (KH Company). Effective November 30, 2026.</li>
     </ul>
   </section>
 </article>
