@@ -11,7 +11,7 @@
     { "id": "family", "title": "가족의 기록", "apps": ["naite", "jaramalbum", "onepagelife"] },
     { "id": "birthday", "title": "날짜·운세", "apps": ["birthdaytwin", "trifortune"] },
     { "id": "walk", "title": "걷기·지도", "apps": ["footprintmap", "jeolttara"] },
-    { "id": "fun", "title": "직장인·관계 유머", "apps": ["hanmadi", "survivalkit", "uselessdamoa", "miyong"] },
+    { "id": "fun", "title": "직장인·관계 유머", "apps": ["hanmadi", "survivalkit", "uselessdamoa", "miyong", "wheretomeet"] },
     { "id": "journal", "title": "기록 습관", "apps": ["fivelines", "onepagelife"] }
   ],
   "apps": {
