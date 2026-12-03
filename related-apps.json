@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "about": "KH Company 앱끼리 서로 소개하기 위한 목록. 앱과 웹은 이 파일을 읽어 '함께 쓰면 좋은 앱'을 보여 준다. 관리: kwanghyeon-cpu.github.io 저장소.",
   "developerPage": "https://play.google.com/store/apps/dev?id=5023880941396464177",
   "portfolio": "https://kwanghyeon-cpu.github.io/",
@@ -28,7 +28,7 @@
     "trifortune": { "name": "교집합 운세", "tagline": "점성술·자미두수·사주가 공통으로 가리키는 이야기만 골라 풀이해 줘요.", "name_en": "TriFortune", "tagline_en": "Astrology, Zi Wei Dou Shu and BaZi read together, focused on where all 3 agree.", "package": "com.khcompany.trifortune", "public": true, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/trifortune.png" },
     "footprintmap": { "name": "발자국지도", "tagline": "걸은 곳만 안개가 걷히는 지도로 우리 동네 탐험률을 보여 줘요.", "name_en": "Footprint Map", "tagline_en": "Fog clears only where you walk, so you can see how much of your town you've explored.", "package": "com.khcompany.fogmap", "public": true, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/footprintmap.png" },
     "hanmadi": { "name": "오늘의 한마디", "tagline": "퇴근·월급날 D-day와 직장인 응원 한마디를 홈 화면 위젯으로 보여 줘요.", "package": "com.khcompany.hanmadi", "public": true, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/hanmadi.png" },
-    "survivalkit": { "name": "생존키트", "tagline": "아내·팀장님·애인에게 쓸 그럴듯한 변명과 핑계를 AI가 써 주고 생존 확률까지 계산해 줘요.", "package": "com.khcompany.survivalkit", "public": true, "web": "https://survivalkit-f00fa.web.app/", "icon": "https://kwanghyeon-cpu.github.io/icons/survivalkit.png" },
+    "survivalkit": { "name": "생존키트", "tagline": "아내·팀장님·애인에게 쓸 그럴듯한 변명과 핑계를 AI가 써 주고 생존 확률까지 계산해 줘요.", "name_en": "K-Excuse", "tagline_en": "Korean-style AI excuses with approval stamps, apology letters and survival odds.", "package": "com.khcompany.survivalkit", "public": true, "web": "https://survivalkit-f00fa.web.app/", "icon": "https://kwanghyeon-cpu.github.io/icons/survivalkit.png" },
     "uselessdamoa": { "name": "쓸모없음 다모아", "tagline": "돌 키우기처럼 쓸모없지만 자꾸 열게 되는 기능 10가지를 모았어요.", "name_en": "Useless Collection", "tagline_en": "Pet a rock or press a button that does nothing: 10 useless things in one app.", "package": "com.khcompany.uselessdamoa", "public": true, "web": "https://kwanghyeon-cpu.github.io/uselessdamoa/", "icon": "https://kwanghyeon-cpu.github.io/icons/uselessdamoa.png" },
     "miyong": { "name": "그만 삐지고 화해하기", "tagline": "싸우고 서먹할 때 사과 문구부터 화해 미션까지 함께 챙겨 줘요.", "package": "com.khcompany.miyong", "public": true, "web": null, "icon": "https://kwanghyeon-cpu.github.io/miyong-icon.png" },
     "fivelines": { "name": "30자기록", "tagline": "하루 30자와 사진 한 장으로 인증샷 일기를 남기고, 사진을 AI 스타일로 바꿔 봐요.", "name_en": "THIRTY LOG", "tagline_en": "One line and one photo a day, turned into a card and restyled with AI.", "package": "com.khcompany.fivelines", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/fivelines.png" },
