@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "about": "KH Company 앱끼리 서로 소개하기 위한 목록. 앱과 웹은 이 파일을 읽어 '함께 쓰면 좋은 앱'을 보여 준다. 관리: kwanghyeon-cpu.github.io 저장소.",
   "developerPage": "https://play.google.com/store/apps/dev?id=5023880941396464177",
   "portfolio": "https://kwanghyeon-cpu.github.io/",
@@ -12,7 +12,8 @@
     { "id": "birthday", "title": "날짜·운세", "apps": ["birthdaytwin", "trifortune"] },
     { "id": "walk", "title": "걷기·지도", "apps": ["footprintmap", "jeolttara"] },
     { "id": "fun", "title": "직장인·관계 유머", "apps": ["hanmadi", "survivalkit", "uselessdamoa", "miyong", "wheretomeet"] },
-    { "id": "journal", "title": "기록 습관", "apps": ["fivelines", "onepagelife"] }
+    { "id": "journal", "title": "기록 습관", "apps": ["fivelines", "onepagelife"] },
+    { "id": "relation", "title": "직장인·관계", "apps": ["geonneo", "gyeongjo"] }
   ],
   "apps": {
     "lanedash": { "name": "Lane Dash", "tagline": "레트로 픽셀아트 도시를 달리며 전 세계 랭킹에 도전해요.", "name_en": "Lane Dash", "tagline_en": "Dodge traffic through retro pixel cities and race for the worldwide top 10.", "package": "com.khcompany.lanedash", "public": true, "web": "https://kwanghyeon-cpu.github.io/LaneDash/web/", "icon": "https://kwanghyeon-cpu.github.io/icons/lanedash.png" },
@@ -34,6 +35,7 @@
     "fivelines": { "name": "30자기록", "tagline": "하루 30자와 사진 한 장으로 인증샷 일기를 남기고, 사진을 AI 스타일로 바꿔 봐요.", "name_en": "THIRTY LOG", "tagline_en": "One line and one photo a day, turned into a card and restyled with AI.", "package": "com.khcompany.fivelines", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/fivelines.png" },
     "bookfinder": { "name": "책길", "tagline": "읽고 싶은 책의 도서관 대출 가능 여부와 서점 가격을 한 번에 알려 줘요.", "package": "com.khcompany.bookfinder", "public": true, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/bookfinder.png" },
     "geonneo": { "name": "건너건너", "tagline": "연락처만 허용하면 누가 누구와 아는 사이인지 인맥 지도로 그려 줘요.", "name_en": "Geonneo", "tagline_en": "Allow contacts and see who knows whom on a relationship map.", "package": "com.khcompany.geonneo", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/geonneo.png" },
+    "gyeongjo": { "name": "경조사 장부", "tagline": "축의금·조의금, 누구에게 얼마 받고 보냈는지 바로 찾아 주는 경조사 기록장이에요.", "package": "com.khcompany.gyeongjo", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/gyeongjo.png" },
     "wheretomeet": { "name": "어디서볼까", "tagline": "인원·예산·룸 조건으로 모임 장소를 찾고, 다녀온 곳은 내 평가로 기억해요.", "package": "com.khcompany.wheretomeet", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/wheretomeet.png" }
   },
   "rules": {
