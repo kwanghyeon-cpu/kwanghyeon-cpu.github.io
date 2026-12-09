@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "about": "KH Company 앱끼리 서로 소개하기 위한 목록. 앱과 웹은 이 파일을 읽어 '함께 쓰면 좋은 앱'을 보여 준다. 관리: kwanghyeon-cpu.github.io 저장소.",
   "developerPage": "https://play.google.com/store/apps/dev?id=5023880941396464177",
   "portfolio": "https://kwanghyeon-cpu.github.io/",
@@ -9,7 +9,7 @@
     { "id": "ip", "title": "IP 비즈니스", "apps": ["ipscout", "ipspark"] },
     { "id": "temple", "title": "불교·사찰", "apps": ["sutra", "jeolttara"] },
     { "id": "family", "title": "가족의 기록", "apps": ["naite", "jaramalbum", "onepagelife"] },
-    { "id": "birthday", "title": "날짜·운세", "apps": ["birthdaytwin", "trifortune"] },
+    { "id": "birthday", "title": "날짜·운세", "apps": ["birthdaytwin", "trifortune", "dreamtarot"] },
     { "id": "walk", "title": "걷기·지도", "apps": ["footprintmap", "jeolttara"] },
     { "id": "fun", "title": "직장인·관계 유머", "apps": ["hanmadi", "survivalkit", "uselessdamoa", "miyong", "wheretomeet"] },
     { "id": "journal", "title": "기록 습관", "apps": ["fivelines", "onepagelife"] },
@@ -36,6 +36,7 @@
     "bookfinder": { "name": "책길", "tagline": "읽고 싶은 책의 도서관 대출 가능 여부와 서점 가격을 한 번에 알려 줘요.", "package": "com.khcompany.bookfinder", "public": true, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/bookfinder.png" },
     "geonneo": { "name": "건너건너", "tagline": "연락처만 허용하면 누가 누구와 아는 사이인지 인맥 지도로 그려 줘요.", "name_en": "Geonneo", "tagline_en": "Allow contacts and see who knows whom on a relationship map.", "package": "com.khcompany.geonneo", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/geonneo.png" },
     "gyeongjo": { "name": "경조사 장부", "tagline": "축의금·조의금, 누구에게 얼마 받고 보냈는지 바로 찾아 주는 경조사 기록장이에요.", "package": "com.khcompany.gyeongjo", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/gyeongjo.png" },
+    "dreamtarot": { "name": "꿈결 타로", "tagline": "타로 카드를 뽑거나 간밤의 꿈을 적으면 AI가 다정하게 풀이해 줘요.", "name_en": "Dream Tarot", "tagline_en": "Draw tarot cards and explore your dreams with warm, easy-to-read AI readings.", "package": "com.khcompany.dreamtarot", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/dreamtarot.png" },
     "wheretomeet": { "name": "어디서볼까", "tagline": "인원·예산·룸 조건으로 모임 장소를 찾고, 다녀온 곳은 내 평가로 기억해요.", "package": "com.khcompany.wheretomeet", "public": false, "web": null, "icon": "https://kwanghyeon-cpu.github.io/icons/wheretomeet.png" }
   },
   "rules": {
