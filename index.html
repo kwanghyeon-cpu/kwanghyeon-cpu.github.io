@@ -153,6 +153,25 @@
   .links a.privacy { font-size: 0.75rem; color: var(--faint); margin-left: 4px; }
   .links a.privacy:hover { color: var(--text); text-decoration: underline; }
 
+  /* 회사 소개·연락처·개인정보처리방침 모음 */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .about-box { background: var(--surface); border-radius: 22px; padding: 24px; box-shadow: var(--shadow); }
+  .about-box.wide { grid-column: 1 / -1; }
+  .about-box h3 { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .about-box h3 svg { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; }
+  .about-box p { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+  .about-box p:last-child { margin-bottom: 0; }
+  .about-box .mail a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .about-box .mail a:hover { text-decoration: underline; }
+  .plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 16px; font-size: 0.88rem; }
+  .plist a { color: var(--muted); text-decoration: none; }
+  .plist a:hover { color: var(--text); text-decoration: underline; }
+  @media (max-width: 480px) {
+    .about { grid-template-columns: 1fr; gap: 14px; }
+    .about-box { padding: 18px; border-radius: 18px; }
+    .plist { grid-template-columns: 1fr 1fr; font-size: 0.84rem; }
+  }
+
   footer { border-top: 1px solid var(--hairline); }
   footer .wrap { padding-top: 24px; padding-bottom: 40px; color: var(--faint); font-size: 0.78rem; }
   footer .biz { margin: 0 0 16px; padding: 0; line-height: 1.75; }
@@ -256,6 +275,7 @@
     <ul>
       <li><a href="#released">출시된 앱</a></li>
       <li><a href="#upcoming">곧 출시</a></li>
+      <li><a href="#about">회사 소개</a></li>
     </ul>
   </div>
 </nav>
@@ -555,6 +575,48 @@
   </div>
 </div>
 </section>
+<section id="about">
+<div class="section-head reveal"><h2>회사 소개</h2></div>
+<div class="about reveal">
+  <div class="about-box">
+    <h3><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M240 204h-12V96a20 20 0 0 0-20-20h-36V32a20 20 0 0 0-28.45-18.12l-104 48.54A20.06 20.06 0 0 0 28 80.55V204H16a12 12 0 0 0 0 24h224a12 12 0 0 0 0-24m-36-104v104h-32V100ZM52 83.09l96-44.79V204H52ZM132 112v12a12 12 0 0 1-24 0v-12a12 12 0 0 1 24 0m-40 0v12a12 12 0 0 1-24 0v-12a12 12 0 0 1 24 0m0 52v12a12 12 0 0 1-24 0v-12a12 12 0 0 1 24 0m40 0v12a12 12 0 0 1-24 0v-12a12 12 0 0 1 24 0"/></svg>KH Company</h3>
+    <p>KH Company(크하컴퍼니)는 일상에 소소한 재미와 쓸모를 더하는 안드로이드 앱을 만들어요. ‘한주하나’는 일주일에 하나씩 새 앱을 만들어 내놓는 프로젝트이고, 만든 앱은 Google Play와 웹에서 만날 수 있어요.</p>
+    <p>앱은 광고와 인앱 결제로 운영해요. 앱마다 어떤 정보를 왜 쓰는지는 아래 개인정보처리방침에 적어 두었어요.</p>
+  </div>
+  <div class="about-box">
+    <h3><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M224 44H32a12 12 0 0 0-12 12v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V56a12 12 0 0 0-12-12m-30.85 24L128 127.72L62.85 68ZM44 188V83.28l75.89 69.57a12 12 0 0 0 16.22 0L212 83.28V188Z"/></svg>연락처</h3>
+    <p>앱 사용 문의, 오류 제보, 제휴, 개인정보 관련 요청은 이메일로 받아요.</p>
+    <p class="mail"><a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a></p>
+  </div>
+  <div class="about-box wide" id="privacy">
+    <h3><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M208 36H48a20 20 0 0 0-20 20v56c0 54.29 26.32 87.22 48.4 105.29c23.71 19.39 47.44 26 48.44 26.29a12.1 12.1 0 0 0 6.32 0c1-.28 24.73-6.9 48.44-26.29c22.08-18.07 48.4-51 48.4-105.29V56a20 20 0 0 0-20-20m-4 76c0 35.71-13.09 64.69-38.91 86.15A126.3 126.3 0 0 1 128 219.38a126.1 126.1 0 0 1-37.09-21.23C65.09 176.69 52 147.71 52 112V60h152ZM79.51 144.49a12 12 0 1 1 17-17L112 143l47.51-47.52a12 12 0 0 1 17 17l-56 56a12 12 0 0 1-17 0Z"/></svg>앱별 개인정보처리방침</h3>
+    <ul class="plist">
+      <li><a href="https://khcompany.app/LaneDash/privacy-policy">Lane Dash</a></li>
+      <li><a href="https://khcompany.app/miyongapp-privacy/">그만 삐지고 화해하기</a></li>
+      <li><a href="https://survivalkit-f00fa.web.app/privacy.html">생존키트</a></li>
+      <li><a href="https://trifortune.web.app/privacy.html">교집합 운세</a></li>
+      <li><a href="https://khcompany.app/hanmadi-privacy/">오늘의 한마디</a></li>
+      <li><a href="https://khcompany.app/chaekgil-privacy/">책길</a></li>
+      <li><a href="https://khcompany.app/birthdaytwin-privacy/">날짜도감</a></li>
+      <li><a href="https://ipscout-753254765631.asia-northeast3.run.app/privacy">IP Scout</a></li>
+      <li><a href="https://khcompany.app/footprintmap-privacy/">발자국지도</a></li>
+      <li><a href="https://khcompany.app/uselessdamoa-privacy/">쓸모없음 다모아</a></li>
+      <li><a href="https://khcompany.app/gyeongjeonham/privacy.html">경전함</a></li>
+      <li><a href="https://khcompany.app/onepagelife-privacy/">인생 한 장</a></li>
+      <li><a href="https://khcompany.app/thirty-log-privacy/">30자기록</a></li>
+      <li><a href="https://khcompany.app/jeolttara-privacy/">절따라</a></li>
+      <li><a href="https://khcompany.app/YorijoriRun/privacy-policy">요리조리 런</a></li>
+      <li><a href="https://khcompany.app/geonneo-privacy/">건너건너</a></li>
+      <li><a href="https://khcompany.app/jaramalbum-privacy/">아이연대기</a></li>
+      <li><a href="https://naite-khcompany.web.app/privacy/">나이테</a></li>
+      <li><a href="https://khcompany.app/ip-spark/privacy/">IP Spark</a></li>
+      <li><a href="https://khcompany.app/wheretomeet/privacy-policy">어디서볼까</a></li>
+      <li><a href="https://khcompany.app/gyeongjo-privacy/">경조사 장부</a></li>
+      <li><a href="https://dreamtarot.web.app/privacy.html">꿈결 타로</a></li>
+    </ul>
+  </div>
+</div>
+</section>
 </main>
 
 <footer><div class="wrap">
@@ -562,7 +624,7 @@
     <div><dt>상호</dt><dd>크하컴퍼니(ㅋㅎ컴퍼니)</dd></div>
     <div><dt>대표자</dt><dd>김광현</dd></div>
     <div><dt>사업자등록번호</dt><dd>749-19-01538</dd></div>
-    <div><dt>통신판매업 신고번호</dt><dd>제2026-인천연수구-3092호</dd></div>
+    <div><dt>통신판매업 신고번호</dt><dd>제2026-인천연수구-3092호 (인천광역시 연수구청)</dd></div>
     <div><dt>주소</dt><dd>인천광역시 연수구 선학로 101, 104동 704호</dd></div>
     <div><dt>이메일</dt><dd><a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a></dd></div>
     <div><dt>개인정보 보호책임자</dt><dd>김광현</dd></div>
