@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khcompany.app/sitemap.xml
