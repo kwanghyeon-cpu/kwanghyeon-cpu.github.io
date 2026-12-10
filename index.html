@@ -182,6 +182,11 @@
   footer .biz a { color: inherit; text-decoration: none; }
   footer .biz a:hover { color: var(--text); text-decoration: underline; }
   footer .copy { text-align: right; }
+  footer .plink { margin-right: auto; color: var(--muted); font-weight: 600; text-decoration: none; }
+  footer .plink:hover { color: var(--text); text-decoration: underline; }
+  .about-box .site-policy { margin-bottom: 14px; font-size: 0.9rem; }
+  .about-box .site-policy a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .about-box .site-policy a:hover { text-decoration: underline; }
 
   /* 스크롤할 때 살짝 나타나기 (JS가 켜졌을 때만) */
   .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
@@ -590,6 +595,7 @@
   </div>
   <div class="about-box wide" id="privacy">
     <h3><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M208 36H48a20 20 0 0 0-20 20v56c0 54.29 26.32 87.22 48.4 105.29c23.71 19.39 47.44 26 48.44 26.29a12.1 12.1 0 0 0 6.32 0c1-.28 24.73-6.9 48.44-26.29c22.08-18.07 48.4-51 48.4-105.29V56a20 20 0 0 0-20-20m-4 76c0 35.71-13.09 64.69-38.91 86.15A126.3 126.3 0 0 1 128 219.38a126.1 126.1 0 0 1-37.09-21.23C65.09 176.69 52 147.71 52 112V60h152ZM79.51 144.49a12 12 0 1 1 17-17L112 143l47.51-47.52a12 12 0 0 1 17 17l-56 56a12 12 0 0 1-17 0Z"/></svg>앱별 개인정보처리방침</h3>
+    <p class="site-policy">이 사이트의 방침: <a href="privacy/">khcompany.app 개인정보처리방침</a> · 각 앱의 방침은 아래에서 볼 수 있어요.</p>
     <ul class="plist">
       <li><a href="https://khcompany.app/LaneDash/privacy-policy">Lane Dash</a></li>
       <li><a href="https://khcompany.app/miyongapp-privacy/">그만 삐지고 화해하기</a></li>
@@ -629,7 +635,7 @@
     <div><dt>이메일</dt><dd><a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a></dd></div>
     <div><dt>개인정보 보호책임자</dt><dd>김광현</dd></div>
   </dl>
-  <p class="copy"><img class="logo" src="brand/kh-company.png" alt="" width="27" height="16" />© KH Company · 한주하나</p>
+  <p class="copy"><a class="plink" href="privacy/">개인정보처리방침</a><img class="logo" src="brand/kh-company.png" alt="" width="27" height="16" />© KH Company · 한주하나</p>
 </div></footer>
 
 <script>
