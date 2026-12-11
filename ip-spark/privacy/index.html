@@ -46,7 +46,7 @@
   </table>
 
   <h2>3. AI 처리 (Google Gemini API)</h2>
-  <p>아이디어 카드와 기획서를 만들 때 서버가 Google Gemini API에 IP 정보(제목, 매체, 화제성 등 공개 데이터), 고른 부가사업 분류·대상층, 카드 문구, 비슷한 부가사업 사례를 보냅니다. "내 콘텐츠로" 뽑을 때는 이용자가 입력한 콘텐츠의 형식·장르·제목·시놉시스(최대 2,000자)도 보냅니다. 이용자를 식별하는 정보와 보관함 메모는 보내지 않습니다. 기획서를 만들 때는 사실 확인을 위해 Google 검색 연동을 함께 씁니다.</p>
+  <p>아이디어 카드와 기획서를 만들 때 서버가 Google Gemini API에 IP 정보(제목, 매체, 화제성 등 공개 데이터), 고른 부가사업 분류·대상층, 카드 문구, 비슷한 부가사업 사례를 보냅니다. "내 콘텐츠로" 뽑을 때는 이용자가 입력한 콘텐츠의 형식·장르·제목·시놉시스(최대 2,000자)도 보냅니다. "기획안·문서로 채우기"로 파일(PDF·DOCX·PPTX·HWPX·TXT, 최대 8MB)을 올리면, 서버가 파일 내용(PDF는 파일 그대로, 나머지는 문서의 글)을 Google Gemini API로 보내 형식·장르·제목·시놉시스를 뽑아 입력칸에 채웁니다. 올린 파일과 그 내용은 서버에 저장하지 않고 읽은 뒤 바로 버립니다. 이용자를 식별하는 정보와 보관함 메모는 보내지 않습니다. 기획서를 만들 때는 사실 확인을 위해 Google 검색 연동을 함께 씁니다.</p>
 
   <h2>4. 광고</h2>
   <p><b>Android 앱</b>은 Google AdMob 광고(하단 배너, 목록 사이 네이티브 광고, 보고 나면 횟수를 더 주는 보상형 광고)를 보여 줍니다. 광고를 보여 주고 측정하기 위해 Google이 다음 정보를 수집·처리할 수 있습니다.</p>
@@ -95,7 +95,7 @@
       <li>IP Spark has no accounts and does not ask for your name, email or phone number.</li>
       <li>To enforce daily free limits and ad rewards, it uses a random anonymous cookie (<code>sp_id</code>, kept up to 1 year) and a keyed hash (HMAC) of your IP address. The raw IP is not stored. Daily usage records are deleted after 30 days.</li>
       <li>The idea box is shared by all users: anything saved there (ideas, plans, scores, notes) is visible to and editable by everyone. Do not put personal or confidential information in it.</li>
-      <li>Idea cards and plans are generated with the Google Gemini API using public IP data and your selected options. In "My content" mode, the format, genre, title and synopsis you enter (up to 2,000 characters) are also sent, and are stored in the shared idea box if you save the idea. No identifying information or notes are sent.</li>
+      <li>Idea cards and plans are generated with the Google Gemini API using public IP data and your selected options. In "My content" mode, the format, genre, title and synopsis you enter (up to 2,000 characters) are also sent. If you upload a planning document (PDF, DOCX, PPTX, HWPX or TXT, up to 8 MB), its content is sent to Gemini to fill in those fields; the file itself is not stored. These fields are stored in the shared idea box if you save the idea. No identifying information or notes are sent.</li>
       <li>The Android app shows Google AdMob ads (banner, native, rewarded), which may collect device identifiers, IP address and ad interactions. Consent can be changed in the app's settings. The website currently shows no third-party ads.</li>
       <li>Service providers: Google Cloud Run in Seoul (hosting; requests to ipspark.khcompany.app pass through a relay in Tokyo that keeps only standard access logs; the old Render server runs briefly for app 1.0.0), GitHub (storage), Google (Gemini, AdMob), jsDelivr (web font). Data is processed outside Korea.</li>
       <li>Contact: <a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a> (KH Company). Effective December 11, 2026.</li>
