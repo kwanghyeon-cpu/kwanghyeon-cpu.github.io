@@ -172,6 +172,29 @@
     .plist { grid-template-columns: 1fr 1fr; font-size: 0.84rem; }
   }
 
+  /* 카테고리 필터 칩 (JS가 켜졌을 때만 보임) */
+  .filters { display: none; }
+  .js .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+    height: 36px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--hairline); background: var(--surface); color: var(--muted);
+    font: inherit; font-size: 0.88rem; font-weight: 600; letter-spacing: -0.01em; cursor: pointer;
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .chip svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .chip .n { font-size: 0.78rem; font-weight: 500; opacity: .6; }
+  .chip:hover { color: var(--text); border-color: var(--faint); }
+  .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card[hidden], section[hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (max-width: 480px) {
+    .js .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 28px; padding: 2px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .js .filters::-webkit-scrollbar { display: none; }
+    .chip { height: 34px; padding: 0 12px; font-size: 0.84rem; }
+  }
+
   footer { border-top: 1px solid var(--hairline); }
   footer .wrap { padding-top: 24px; padding-bottom: 40px; color: var(--faint); font-size: 0.78rem; }
   footer .biz { margin: 0 0 16px; padding: 0; line-height: 1.75; }
@@ -298,10 +321,21 @@
   </dl>
 </header>
 
+<!-- 카테고리 필터: related-apps.json의 categories. 아이콘은 Phosphor bold (Iconify ph, MIT). JS가 꺼지면 숨겨지고 전체 목록이 보인다 -->
+<div class="filters reveal" role="group" aria-label="카테고리로 앱 보기">
+    <button type="button" class="chip" data-filter="all" data-en="All" aria-pressed="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M100 36H56a20 20 0 0 0-20 20v44a20 20 0 0 0 20 20h44a20 20 0 0 0 20-20V56a20 20 0 0 0-20-20m-4 60H60V60h36Zm104-60h-44a20 20 0 0 0-20 20v44a20 20 0 0 0 20 20h44a20 20 0 0 0 20-20V56a20 20 0 0 0-20-20m-4 60h-36V60h36Zm-96 40H56a20 20 0 0 0-20 20v44a20 20 0 0 0 20 20h44a20 20 0 0 0 20-20v-44a20 20 0 0 0-20-20m-4 60H60v-36h36Zm104-60h-44a20 20 0 0 0-20 20v44a20 20 0 0 0 20 20h44a20 20 0 0 0 20-20v-44a20 20 0 0 0-20-20m-4 60h-36v-36h36Z"/></svg><span>전체</span></button>
+    <button type="button" class="chip" data-filter="game" data-en="Games" aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M176 116h-24a12 12 0 0 1 0-24h24a12 12 0 0 1 0 24m-72-24h-4v-4a12 12 0 0 0-24 0v4h-4a12 12 0 0 0 0 24h4v4a12 12 0 0 0 24 0v-4h4a12 12 0 0 0 0-24m140.76 110.94a40 40 0 0 1-61 5.35a7 7 0 0 1-.53-.56L144.67 164h-33.34l-38.52 43.73c-.17.19-.35.38-.53.56a40 40 0 0 1-67.66-35.24a1 1 0 0 1 0-.2L21 88.79A63.88 63.88 0 0 1 83.88 36H172a64.08 64.08 0 0 1 62.93 52.48a2 2 0 0 1 0 .19l16.36 84.17a2 2 0 0 1 0 .2a39.74 39.74 0 0 1-6.53 29.9M172 140a40 40 0 0 0 0-80H83.89a39.9 39.9 0 0 0-39.27 33.06a2 2 0 0 0 0 .21l-16.34 84a16 16 0 0 0 13 18.44a16.07 16.07 0 0 0 13.86-4.21l41.76-47.43a12 12 0 0 1 9-4.07Zm55.76 37.31l-7-35.95a63.84 63.84 0 0 1-44.27 22.46l24.41 27.72a16 16 0 0 0 26.85-14.23Z"/></svg><span>게임</span></button>
+    <button type="button" class="chip" data-filter="fun" data-en="Fun & Fortune" aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="m199 125.31l-49.88-18.39L130.69 57a19.92 19.92 0 0 0-37.38 0l-18.39 49.92L25 125.31a19.92 19.92 0 0 0 0 37.38l49.88 18.39L93.31 231a19.92 19.92 0 0 0 37.38 0l18.39-49.88L199 162.69a19.92 19.92 0 0 0 0-37.38m-63.38 35.16a12 12 0 0 0-7.11 7.11L112 212.28l-16.47-44.7a12 12 0 0 0-7.11-7.11L43.72 144l44.7-16.47a12 12 0 0 0 7.11-7.11L112 75.72l16.47 44.7a12 12 0 0 0 7.11 7.11l44.7 16.47ZM140 40a12 12 0 0 1 12-12h12V16a12 12 0 0 1 24 0v12h12a12 12 0 0 1 0 24h-12v12a12 12 0 0 1-24 0V52h-12a12 12 0 0 1-12-12m112 48a12 12 0 0 1-12 12h-4v4a12 12 0 0 1-24 0v-4h-4a12 12 0 0 1 0-24h4v-4a12 12 0 0 1 24 0v4h4a12 12 0 0 1 12 12"/></svg><span>재미·운세</span></button>
+    <button type="button" class="chip" data-filter="memories" data-en="Memories" aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M108 108a12 12 0 0 1 12-12h56a12 12 0 0 1 0 24h-56a12 12 0 0 1-12-12m68 28h-56a12 12 0 0 0 0 24h56a12 12 0 0 0 0-24m52-88v160a20 20 0 0 1-20 20H48a20 20 0 0 1-20-20V48a20 20 0 0 1 20-20h160a20 20 0 0 1 20 20M52 204h16V52H52ZM204 52H92v152h112Z"/></svg><span>기록·추억</span></button>
+    <button type="button" class="chip" data-filter="life" data-en="Life & People" aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M164.38 181.1a52 52 0 1 0-72.76 0a75.9 75.9 0 0 0-30 28.89a12 12 0 0 0 20.78 12a53 53 0 0 1 91.22 0a12 12 0 1 0 20.78-12a75.9 75.9 0 0 0-30.02-28.89M100 144a28 28 0 1 1 28 28a28 28 0 0 1-28-28m147.21 9.59a12 12 0 0 1-16.81-2.39c-8.33-11.09-19.85-19.59-29.33-21.64a12 12 0 0 1-1.82-22.91a20 20 0 1 0-24.78-28.3a12 12 0 1 1-21-11.6a44 44 0 1 1 73.28 48.35a92.2 92.2 0 0 1 22.85 21.69a12 12 0 0 1-2.39 16.8m-192.28-24c-9.48 2.05-21 10.55-29.33 21.65a12 12 0 0 1-19.19-14.45a92.4 92.4 0 0 1 22.85-21.69a44 44 0 1 1 73.28-48.35a12 12 0 1 1-21 11.6a20 20 0 1 0-24.78 28.3a12 12 0 0 1-1.82 22.91Z"/></svg><span>생활·관계</span></button>
+    <button type="button" class="chip" data-filter="mind" data-en="Walks & Mind" aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M212 180h-56a12 12 0 0 0-12 12v12a40 40 0 0 0 80 0v-12a12 12 0 0 0-12-12m-28 40a16 16 0 0 1-16-16h32a16 16 0 0 1-16 16m-84-64H44a12 12 0 0 0-12 12v12a40 40 0 0 0 80 0v-12a12 12 0 0 0-12-12m-28 40a16 16 0 0 1-16-16h32a16 16 0 0 1-16 16m0-184c-14.06 0-27.7 12.33-37.41 33.83c-12.45 27.57-16.78 67.52 3.14 90.11a12 12 0 0 0 9 4.06h50.52a12 12 0 0 0 9-4.06c19.92-22.59 15.59-62.54 3.14-90.11C99.68 24.33 86 12 72 12m19.07 104H52.9c-6.71-12.13-7.67-35.45 3.56-60.3C63.16 40.85 70.28 36 72 36s8.82 4.85 15.53 19.7c11.2 24.85 10.24 48.17 3.54 60.3m67.68 48h50.54a12 12 0 0 0 9-4.06c19.92-22.59 15.59-62.54 3.14-90.11C211.72 48.33 198.08 36 184 36s-27.7 12.33-37.41 33.83c-12.45 27.57-16.78 67.52 3.14 90.11a12 12 0 0 0 9.02 4.06m9.74-84.3C175.2 64.85 182.32 60 184 60s8.82 4.85 15.52 19.7c11.23 24.85 10.27 48.17 3.56 60.3h-38.15c-6.7-12.13-7.66-35.45 3.56-60.3"/></svg><span>걷기·마음</span></button>
+    <button type="button" class="chip" data-filter="work" data-en="Work" aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="M100 100a12 12 0 0 1 12-12h32a12 12 0 0 1 0 24h-32a12 12 0 0 1-12-12m136-32v128a20 20 0 0 1-20 20H40a20 20 0 0 1-20-20V68a20 20 0 0 1 20-20h36v-8a28 28 0 0 1 28-28h48a28 28 0 0 1 28 28v8h36a20 20 0 0 1 20 20M100 48h56v-8a4 4 0 0 0-4-4h-48a4 4 0 0 0-4 4ZM44 72v35.23A180.06 180.06 0 0 0 128 128a180 180 0 0 0 84-20.78V72Zm168 120v-58.06A204.3 204.3 0 0 1 128 152a204.2 204.2 0 0 1-84-18.06V192Z"/></svg><span>일·비즈니스</span></button>
+</div>
+
 <section id="released">
 <div class="section-head reveal"><h2>Google Play에서 만나요</h2><span class="count">18</span></div>
 <div class="grid">
-  <div class="card reveal">
+  <div class="card reveal" data-cat="game">
     <img src="icons/lanedash.png" alt="Lane Dash 앱 아이콘" />
     <div>
       <h3>Lane Dash</h3>
@@ -314,7 +348,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="life">
     <img src="miyong-icon.png" alt="그만 삐지고 화해하기 앱 아이콘" />
     <div>
       <h3>그만 삐지고 화해하기</h3>
@@ -326,7 +360,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="fun">
     <img src="icons/survivalkit.png" alt="생존키트 앱 아이콘" />
     <div>
       <h3>생존키트</h3>
@@ -339,7 +373,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="fun">
     <img src="icons/trifortune.png" alt="교집합 운세 앱 아이콘" />
     <div>
       <h3>교집합 운세</h3>
@@ -351,7 +385,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="life">
     <img src="icons/hanmadi.png" alt="오늘의 한마디 앱 아이콘" />
     <div>
       <h3>오늘의 한마디</h3>
@@ -363,7 +397,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="life">
     <img src="icons/bookfinder.png" alt="책길 앱 아이콘" />
     <div>
       <h3>책길</h3>
@@ -375,7 +409,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="fun">
     <img src="icons/birthdaytwin.png" alt="날짜도감 앱 아이콘" />
     <div>
       <h3>날짜도감</h3>
@@ -388,7 +422,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="work">
     <img src="icons/ipscout.png" alt="IP Scout 앱 아이콘" />
     <div>
       <h3>IP Scout</h3>
@@ -401,7 +435,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="mind">
     <img src="icons/footprintmap.png" alt="발자국지도 앱 아이콘" />
     <div>
       <h3>발자국지도</h3>
@@ -413,7 +447,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="fun">
     <img src="icons/uselessdamoa.png" alt="쓸모없음 다모아 앱 아이콘" />
     <div>
       <h3>쓸모없음 다모아</h3>
@@ -426,7 +460,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="mind">
     <img src="icons/sutra.png" alt="경전함 앱 아이콘" />
     <div>
       <h3>경전함</h3>
@@ -439,7 +473,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="memories">
     <img src="icons/onepagelife.png" alt="인생 한 장 앱 아이콘" />
     <div>
       <h3>인생 한 장</h3>
@@ -451,7 +485,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="memories">
     <img src="icons/fivelines.png" alt="30자기록 앱 아이콘" />
     <div>
       <h3>30자기록</h3>
@@ -463,7 +497,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="mind">
     <img src="icons/jeolttara.png" alt="절따라 앱 아이콘" />
     <div>
       <h3>절따라</h3>
@@ -476,7 +510,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="game">
     <img src="icons/yorijorirun.png" alt="요리조리 런 앱 아이콘" />
     <div>
       <h3>요리조리 런</h3>
@@ -488,7 +522,7 @@
       </div>
     </div>
   </div>
-  <div class="card reveal">
+  <div class="card reveal" data-cat="life">
     <img src="icons/geonneo.png" alt="건너건너 앱 아이콘" />
     <div>
       <h3>건너건너</h3>
@@ -499,7 +533,7 @@
       </div>
     </div>
   </div>
-  <div class="card reveal">
+  <div class="card reveal" data-cat="memories">
     <img src="icons/jaramalbum.png" alt="아이연대기 앱 아이콘" />
     <div>
       <h3>아이연대기</h3>
@@ -510,7 +544,7 @@
       </div>
     </div>
   </div>
-  <div class="card reveal">
+  <div class="card reveal" data-cat="memories">
     <img src="icons/naite.png" alt="나이테 앱 아이콘" />
     <div>
       <h3>나이테</h3>
@@ -528,7 +562,7 @@
 <div class="section-head reveal"><h2>곧 만나요</h2><span class="count">4</span></div>
 <div class="grid">
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="work">
     <img src="icons/ipspark.png" alt="IP Spark 앱 아이콘" />
     <div>
       <h3>IP Spark</h3>
@@ -541,7 +575,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="life">
     <img src="icons/wheretomeet.png" alt="어디서볼까 앱 아이콘" />
     <div>
       <h3>어디서볼까</h3>
@@ -553,7 +587,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="memories">
     <img src="icons/gyeongjo.png" alt="경조사 장부 앱 아이콘" />
     <div>
       <h3>경조사 장부</h3>
@@ -565,7 +599,7 @@
     </div>
   </div>
 
-  <div class="card reveal">
+  <div class="card reveal" data-cat="fun">
     <img src="icons/dreamtarot.png" alt="꿈결 타로 앱 아이콘" />
     <div>
       <h3>꿈결 타로</h3>
@@ -794,6 +828,50 @@
         if (target) window.__openApp(target);
       }
     }).catch(function () { /* 목록을 못 읽으면 카드만 보여 준다 */ });
+  })();
+
+  // 카테고리 필터: 칩을 누르면 그 카테고리 카드만 보여 준다. 출시·출시 예정 구역은 그대로 두고, 빈 구역은 숨긴다.
+  (function () {
+    var bar = document.querySelector('.filters');
+    if (!bar) return;
+    var chips = Array.prototype.slice.call(bar.querySelectorAll('.chip'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-cat]'));
+    var sections = ['released', 'upcoming'].map(function (id) { return document.getElementById(id); });
+    var status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('aria-live', 'polite');
+    bar.parentNode.insertBefore(status, bar.nextSibling);
+    chips.forEach(function (c) {
+      var f = c.getAttribute('data-filter');
+      var n = cards.filter(function (k) { return f === 'all' || k.getAttribute('data-cat') === f; }).length;
+      var span = document.createElement('span');
+      span.className = 'n';
+      span.textContent = n;
+      c.appendChild(span);
+      c.addEventListener('click', function () { apply(f, true); });
+    });
+    function apply(f, announce) {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === f)); });
+      cards.forEach(function (k) {
+        k.hidden = f !== 'all' && k.getAttribute('data-cat') !== f;
+        if (!k.hidden) k.classList.add('in');
+      });
+      var total = 0;
+      sections.forEach(function (sec) {
+        if (!sec) return;
+        var v = sec.querySelectorAll('.card:not([hidden])').length;
+        total += v;
+        sec.hidden = v === 0;
+        var cnt = sec.querySelector('.section-head .count');
+        if (cnt) cnt.textContent = v;
+        var head = sec.querySelector('.section-head');
+        if (head) head.classList.add('in');
+      });
+      if (announce) {
+        var label = chips.filter(function (c) { return c.getAttribute('data-filter') === f; })[0].querySelector('span').textContent;
+        status.textContent = label + ' 앱 ' + total + '개';
+      }
+    }
   })();
 </script>
 </body>
