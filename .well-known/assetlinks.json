@@ -12,5 +12,29 @@
         "FC:63:A7:06:AA:37:9B:F1:26:76:5D:0A:C6:15:97:FB:99:2D:24:6C:57:BA:1A:B9:D3:01:01:BE:A9:B9:AC:27"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.khcompany.birthdaytwin",
+      "sha256_cert_fingerprints": [
+        "44:F5:C2:FD:01:E5:CC:5F:B5:C6:6B:56:B9:0B:2F:40:48:33:14:46:D9:9E:29:61:9D:14:D7:F7:A4:EB:C7:83"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.khcompany.miyong",
+      "sha256_cert_fingerprints": [
+        "6E:AB:13:E1:6A:DF:48:5E:64:A3:8B:7E:32:35:41:80:67:7C:24:4A:3C:78:E1:EA:22:11:B8:C9:5F:E9:8F:6F"
+      ]
+    }
   }
 ]
