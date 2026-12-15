@@ -32,7 +32,7 @@
   <h2>1. 하루 사용 횟수를 세고 보관함 주인을 구분하기 위한 정보</h2>
   <p>무료로 쓸 수 있는 하루 횟수(아이디어 뽑기·기획서 만들기)와 광고를 보고 받은 추가 횟수를 세고, 로그인하지 않은 이용자가 보관한 아이디어를 그 기기에서만 보이게 하려고 다음 정보를 씁니다.</p>
   <table>
-    <tr><th>항목</th><td><b>익명 ID 쿠키</b>(<code>sp_id</code>): 처음 접속할 때 서버가 무작위로 만든 값. 누구인지 알 수 있는 정보는 들어 있지 않습니다.<br><b>IP 주소를 가린 값</b>: 접속 IP 주소를 비밀 키로 변환(HMAC)한 16자. IP 주소 원문은 저장하지 않으며, 이 값으로 원래 주소를 알아낼 수 없습니다.<br><b>사용 기록</b>: 그날 뽑기·기획서 횟수와 광고 보상 횟수</td></tr>
+    <tr><th>항목</th><td><b>익명 ID 쿠키</b>(<code>sp_id</code>): 처음 접속할 때 서버가 무작위로 만든 값. 누구인지 알 수 있는 정보는 들어 있지 않습니다.<br><b>IP 주소를 가린 값</b>: 접속 IP 주소를 비밀 키로 변환(HMAC)한 16자. IP 주소 원문은 저장하지 않으며, 이 값으로 원래 주소를 알아낼 수 없습니다.<br><b>사용 기록</b>: 그날 뽑기·기획서·문서 읽기 횟수와 광고 보상 횟수. Google로 로그인했으면 같은 횟수를 아래 2-1의 가린 값으로도 셉니다(기기를 바꿔도 같은 한도, 로그인하면 기획서 하루 1건 더)</td></tr>
     <tr><th>목적</th><td>하루 사용 횟수 제한과 광고 보상 지급, 과도한 사용 방지. 로그인하지 않고 보관한 아이디어의 주인 구분(익명 ID를 비밀 키로 가린 값을 아이디어와 함께 저장, 아래 2번)</td></tr>
     <tr><th>보관</th><td>쿠키는 브라우저(또는 앱)에 1년 동안 남고, 브라우저 쿠키를 지우거나 앱을 지우면 함께 지워집니다. 사용 기록은 날짜별로 저장해 <b>30일이 지나면 지웁니다.</b> 저장소의 변경 기록(아래 5번)에는 운영자만 볼 수 있는 형태로 남을 수 있습니다.</td></tr>
   </table>
@@ -49,8 +49,16 @@
   <p>보관한 아이디어를 다른 기기에서도 계속 보려면 "Google로 로그인"을 누릅니다. 이때 Google이 서비스에 계정의 고유 번호와 이름(프로필 이름)을 알려 줍니다. 서비스는 메일 주소와 프로필 사진을 쓰지 않고 저장하지도 않습니다.</p>
   <table>
     <tr><th>항목</th><td>Google 계정 고유 번호를 비밀 키로 가린 값(HMAC, 원래 번호는 저장하지 않음), 이름</td></tr>
-    <tr><th>목적</th><td>나만 보기 아이디어를 저장한 사람에게만 여러 기기에서 보여 주고, 그 사람만 고치거나 지울 수 있게 하기</td></tr>
-    <tr><th>보관</th><td>가린 값은 그 사람이 저장한 아이디어와 함께, 아이디어를 지울 때까지(저장소 변경 기록은 2번과 같음). 로그인 상태는 서명한 토큰으로 웹은 쿠키(<code>sp_u</code>, 180일), 앱은 앱 저장 공간에 두며, 로그아웃하면 지웁니다. 서버에 따로 회원 목록을 만들지 않습니다.</td></tr>
+    <tr><th>목적</th><td>나만 보기 아이디어를 저장한 사람에게만 여러 기기에서 보여 주고, 그 사람만 고치거나 지울 수 있게 하기. 하루 사용 횟수를 계정 단위로도 세기(1번)</td></tr>
+    <tr><th>보관</th><td>가린 값은 그 사람이 저장한 아이디어와 함께, 아이디어를 지울 때까지(저장소 변경 기록은 2번과 같음). 사용 기록에 들어간 가린 값은 1번과 같이 30일이 지나면 지웁니다. 로그인 상태는 서명한 토큰으로 웹은 쿠키(<code>sp_u</code>, 180일), 앱은 앱 저장 공간에 두며, 로그아웃하면 지웁니다. 서버에 따로 회원 목록을 만들지 않습니다.</td></tr>
+  </table>
+
+  <h2>2-2. 신고 (AI 결과·아이디어)</h2>
+  <p>AI가 만든 카드·기획서나 공개된 아이디어에 문제가 있으면 "신고"로 알릴 수 있습니다.</p>
+  <table>
+    <tr><th>항목</th><td>고른 신고 이유, 이용자가 적은 자세한 내용(선택, 500자까지), 신고한 대상(보관한 아이디어면 그 번호와 이름, 저장 전 카드·기획서면 AI가 만든 그 내용. "내 콘텐츠로"의 시놉시스와 메모는 남기지 않음), 신고 시각, 신고한 사람을 구분하는 값(1번의 익명 ID 또는 2-1의 계정을 비밀 키로 가린 값, 같은 사람이 너무 많이 신고하지 못하게 하는 데만 씀), 앱·웹 구분</td></tr>
+    <tr><th>목적</th><td>부적절한 AI 결과와 아이디어를 확인해 고치거나 지우기, 장난 신고 막기</td></tr>
+    <tr><th>보관</th><td><b>180일이 지나면 지웁니다.</b> 보관함과 같은 운영자의 비공개 저장소에 저장하며, 저장소의 변경 기록(아래 5번)에는 운영자만 볼 수 있는 형태로 남을 수 있습니다.</td></tr>
   </table>
 
   <h2>3. AI 처리 (Google Gemini API)</h2>
@@ -71,7 +79,7 @@
   <table>
     <tr><th>Google Cloud</th><td>서버 호스팅(Cloud Run 서울 리전, ipspark.khcompany.app 주소는 도쿄 리전 중계 서버가 요청을 그대로 서울로 넘김. 중계 서버는 받은 내용을 따로 저장하지 않고 일반 접속 기록만 남김)과 비밀 값 보관(Secret Manager). 접속 시각, IP 주소, 브라우저 종류 같은 일반 접속 기록이 Google Cloud 로그에 남으며 운영자가 문제 해결에만 씁니다.</td></tr>
     <tr><th>Render</th><td>이전 서버 호스팅(싱가포르). 1.0.0 앱을 쓰는 이용자를 위해 잠시 함께 운영하며, 일반 접속 기록을 Render가 자체 기준에 따라 보관합니다. 정리하면 이 줄을 지웁니다.</td></tr>
-    <tr><th>GitHub</th><td>보관함과 사용 기록(1번의 가린 값)을 운영자의 비공개 저장소에 저장. 앱이 하루 한 번 "함께 쓰면 좋은 앱" 목록을 GitHub Pages(khcompany.app)에서 받으며, 이때 개인정보는 보내지 않습니다. 이 개인정보처리방침 페이지도 GitHub Pages에서 제공되어 일반 접속 기록만 GitHub에 남습니다.</td></tr>
+    <tr><th>GitHub</th><td>보관함, 사용 기록(1번의 가린 값), 신고(2-2)를 운영자의 비공개 저장소에 저장. 앱이 하루 한 번 "함께 쓰면 좋은 앱" 목록을 GitHub Pages(khcompany.app)에서 받으며, 이때 개인정보는 보내지 않습니다. 이 개인정보처리방침 페이지도 GitHub Pages에서 제공되어 일반 접속 기록만 GitHub에 남습니다.</td></tr>
     <tr><th>Google</th><td>Gemini API(3번), AdMob(4번, 앱만)</td></tr>
     <tr><th>jsDelivr</th><td>웹 글꼴(Pretendard) 제공. 일반 접속 기록만 남습니다.</td></tr>
   </table>
@@ -102,7 +110,7 @@
     <ul>
       <li>IP Spark has no sign-up and does not ask for your email or phone number. Signing in with Google is optional and only used to keep your saved ideas across devices: the service keeps a keyed hash (HMAC) of your Google account ID and your profile name, not your email or photo. The sign-in session is a signed token (web cookie <code>sp_u</code>, 180 days, or app storage), removed when you sign out.</li>
       <li>To enforce daily free limits and ad rewards, it uses a random anonymous cookie (<code>sp_id</code>, kept up to 1 year) and a keyed hash (HMAC) of your IP address. The raw IP is not stored. Daily usage records are deleted after 30 days.</li>
-      <li>Saved ideas are private by default (only you see, edit or delete them) unless you make them public. Without signing in, ownership is tied to the anonymous cookie (<code>sp_id</code>, stored as a keyed hash with the idea), so the ideas are visible only on that browser or app install and are lost if the cookie or app is removed; signing in moves them to your account. Ideas saved without signing in before December 15, 2026 remain shared with everyone; anyone with an idea's proposal/deck link can still open it. Do not put personal or confidential information in public ideas.</li>
+      <li>Saved ideas are private by default (only you see, edit or delete them) unless you make them public. Without signing in, ownership is tied to the anonymous cookie (<code>sp_id</code>, stored as a keyed hash with the idea), so the ideas are visible only on that browser or app install and are lost if the cookie or app is removed; signing in moves them to your account. Ideas saved without signing in before December 15, 2026 remain shared with everyone; anyone with an idea's proposal/deck link can still open it. Do not put personal or confidential information in public ideas. You can report AI results or public ideas; a report keeps the reason, your optional note (up to 500 characters), what was reported (not your synopsis or notes), the time and a keyed hash of your anonymous ID or account, and is deleted after 180 days.</li>
       <li>Idea cards and plans are generated with the Google Gemini API using public IP data and your selected options. In "My content" mode, the format, genre, title and synopsis you enter (up to 2,000 characters) are also sent. If you upload a planning document (PDF, DOCX, PPTX, HWPX or TXT, up to 8 MB), its content is sent to Gemini to fill in those fields; the file itself is not stored. These fields are stored with the idea if you save it. No identifying information or notes are sent.</li>
       <li>The Android app shows Google AdMob ads (banner, native, rewarded), which may collect device identifiers, IP address and ad interactions. Consent can be changed in the app's settings. The website currently shows no third-party ads.</li>
       <li>Service providers: Google Cloud Run in Seoul (hosting; requests to ipspark.khcompany.app pass through a relay in Tokyo that keeps only standard access logs; the old Render server runs briefly for app 1.0.0), GitHub (storage), Google (Gemini, AdMob), jsDelivr (web font). Data is processed outside Korea.</li>
