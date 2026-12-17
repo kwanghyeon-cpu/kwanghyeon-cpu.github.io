@@ -36,5 +36,17 @@
         "6E:AB:13:E1:6A:DF:48:5E:64:A3:8B:7E:32:35:41:80:67:7C:24:4A:3C:78:E1:EA:22:11:B8:C9:5F:E9:8F:6F"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.khcompany.sutra",
+      "sha256_cert_fingerprints": [
+        "50:CC:93:43:1C:A2:AE:FE:0C:B3:CA:B0:BB:9E:53:D2:84:08:75:E3:A9:C4:16:9E:50:B8:22:7C:FA:CB:45:1F"
+      ]
+    }
   }
 ]
