@@ -25,7 +25,7 @@
 <a class="back" href="https://ip-spark-848458054369.asia-northeast3.run.app/">← IP Spark로 가기</a>
 <article>
   <h1>IP Spark 개인정보처리방침</h1>
-  <p class="muted">시행일 2026년 12월 16일 · 서비스: IP Spark 웹(ipspark.khcompany.app, 예전 주소 ip-spark-848458054369.asia-northeast3.run.app)과 Android 앱(com.khcompany.ipspark) · 운영: KH Company</p>
+  <p class="muted">시행일 2026년 12월 17일 · 서비스: IP Spark 웹(ipspark.khcompany.app, 예전 주소 ip-spark-848458054369.asia-northeast3.run.app)과 Android 앱(com.khcompany.ipspark) · 운영: KH Company</p>
 
   <p>IP Spark(이하 "서비스")는 IP Scout가 정리한 공개 IP 데이터로 부가사업 아이디어를 뽑고, 기획서로 키우고, 보관하는 도구입니다. 서비스에는 회원가입이 없고, 보관한 아이디어를 다른 기기에서도 계속 보려는 이용자만 Google 계정으로 로그인할 수 있습니다(아래 2-1). 이름·메일 주소·전화번호 같은 정보를 따로 받지 않습니다. 아래는 서비스가 실제로 다루는 정보의 전부입니다.</p>
 
@@ -61,6 +61,9 @@
     <tr><th>보관</th><td><b>180일이 지나면 지웁니다.</b> 보관함과 같은 운영자의 비공개 저장소에 저장하며, 저장소의 변경 기록(아래 5번)에는 운영자만 볼 수 있는 형태로 남을 수 있습니다.</td></tr>
   </table>
 
+  <h2>2-3. 공감 (모두의 아이디어)</h2>
+  <p>Google로 로그인한 이용자는 다른 사람이 모두 공개한 아이디어에 한 번 "공감"할 수 있습니다. 서비스는 아이디어 번호, 누른 시각, 그리고 위 2-1의 계정 고유 번호를 가린 값(HMAC)만 보관함과 같은 저장소(likes.json)에 저장합니다. 다른 이용자에게는 공감 수만 보이고 누가 눌렀는지는 보이지 않습니다. 공감을 다시 누르면 기록이 지워지고, 아이디어가 지워지면 그 아이디어의 공감 기록도 함께 지워집니다. 같은 계정이 짧은 시간에 너무 많이 누르지 못하게 시간당 횟수를 메모리에서만 셉니다.</p>
+
   <h2>3. AI 처리 (Google Gemini API)</h2>
   <p>아이디어 카드와 기획서를 만들 때 서버가 Google Gemini API에 IP 정보(제목, 매체, 화제성 등 공개 데이터), 고른 부가사업 분류·대상층, 카드 문구, 비슷한 부가사업 사례를 보냅니다. "내 콘텐츠로" 뽑을 때는 이용자가 입력한 콘텐츠의 형식·장르·제목·시놉시스(최대 2,000자)도 보냅니다. "기획안·문서로 채우기"로 파일(PDF·DOCX·PPTX·HWPX·TXT, 최대 8MB)을 올리면, 서버가 파일 내용(PDF는 파일 그대로, 나머지는 문서의 글)을 Google Gemini API로 보내 형식·장르·제목·시놉시스를 뽑아 입력칸에 채웁니다. 올린 파일과 그 내용은 서버에 저장하지 않고 읽은 뒤 바로 버립니다. 이용자를 식별하는 정보와 보관함 메모는 보내지 않습니다. 기획서를 만들 때는 사실 확인을 위해 Google 검색 연동을 함께 씁니다.</p>
 
@@ -87,6 +90,8 @@
 
   <h2>6. 기기에 저장하는 정보</h2>
   <p>웹은 화면 밝기 설정, "함께 쓰면 좋은 앱" 목록, "내 콘텐츠로"에 입력하던 내용(다음에 이어 쓰도록)을 브라우저 저장소(localStorage)에, 앱은 같은 내용과 익명 ID 쿠키, 로그인 토큰과 이름(로그인한 경우)을 앱 저장 공간에 둡니다. 기기 밖으로 보내지 않으며, 브라우저 데이터를 지우거나 앱을 지우면 함께 지워집니다.</p>
+  <p><b>보관한 IP 새 소식</b>: 보관함의 "새 소식" 표시를 위해 웹과 앱은 내가 보관한 아이디어의 IP 번호(IP Scout의 공개 IP 번호)만 서버에 보내 그 IP의 최근 공개 소식(부가사업·공시 딜·급상승)을 받아 옵니다. 서버는 이 요청을 저장하지 않습니다. 아이디어 화면에서 소식을 본 시각은 기기에만 저장합니다.<br>
+  <b>알림(앱, 선택)</b>: 설정·정보에서 "보관한 IP 새 소식 알림"을 켜면 알림 권한을 묻고, 앱이 하루 한 번(오전 9시쯤) 같은 방식으로 새 소식을 확인해 알림을 보냅니다. 알림 설정과 마지막으로 확인한 시각은 앱 저장 공간에만 두며, 푸시 서버나 알림용 기기 토큰은 쓰지 않습니다. 언제든 설정·정보 또는 휴대폰 설정에서 끌 수 있습니다.</p>
 
   <h2>7. 이용자의 권리</h2>
   <p>보관함 항목은 화면에서 직접 지울 수 있습니다. 저장소 기록까지 지우기, 사용 기록 삭제, 처리 정지를 원하거나 궁금한 점이 있으면 아래 문의처로 알려 주세요. 확인 후 지체 없이 처리합니다. 로그인하지 않은 이용자는 서비스가 누구인지 알지 못하므로, 요청할 때 지울 내용(아이디어 이름, 저장한 날짜 등)을 알려 주시면 빨리 찾을 수 있습니다.</p>
@@ -113,8 +118,10 @@
       <li>Saved ideas are private by default (only you see, edit or delete them) unless you make them public. Without signing in, ownership is tied to the anonymous cookie (<code>sp_id</code>, stored as a keyed hash with the idea), so the ideas are visible only on that browser or app install and are lost if the cookie or app is removed; signing in moves them to your account. Ideas saved without signing in before December 15, 2026 remain shared with everyone (anyone can edit scores, status and notes, but not delete or rename them); anyone with an idea's proposal/deck link can still open it. Do not put personal or confidential information in public ideas. You can report AI results or public ideas; a report keeps the reason, your optional note (up to 500 characters), what was reported (not your synopsis or notes), the time and a keyed hash of your anonymous ID or account, and is deleted after 180 days.</li>
       <li>Idea cards and plans are generated with the Google Gemini API using public IP data and your selected options. In "My content" mode, the format, genre, title and synopsis you enter (up to 2,000 characters) are also sent. If you upload a planning document (PDF, DOCX, PPTX, HWPX or TXT, up to 8 MB), its content is sent to Gemini to fill in those fields; the file itself is not stored. These fields are stored with the idea if you save it. No identifying information or notes are sent.</li>
       <li>The Android app shows Google AdMob ads (banner, native, rewarded), which may collect device identifiers, IP address and ad interactions. Consent can be changed in the app's settings. The website currently shows no third-party ads.</li>
+      <li>Signed-in users can "like" another user's public idea once. The service stores only the idea ID, the time and the keyed hash of the Google account ID; others see only the count. Unliking removes the record, and deleting an idea removes its likes.</li>
+      <li>"New IP news" for saved ideas: the web and app send only the public IP Scout IDs of your saved ideas to fetch recent public news; the server does not store these requests. If you turn on the optional app notification (Settings), the app asks for notification permission and checks once a day; the setting and last-checked time stay on the device, and no push server or device token is used.</li>
       <li>Service providers: Google Cloud Run in Seoul (hosting; requests to ipspark.khcompany.app pass through a relay in Tokyo that keeps only standard access logs; the old Render server runs briefly for app 1.0.0), GitHub (storage), Google (Gemini, AdMob), jsDelivr (web font). Data is processed outside Korea.</li>
-      <li>Contact: <a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a> (KH Company). Effective December 16, 2026.</li>
+      <li>Contact: <a href="mailto:kwanghyeon@kakao.com">kwanghyeon@kakao.com</a> (KH Company). Effective December 17, 2026.</li>
     </ul>
   </section>
 </article>
