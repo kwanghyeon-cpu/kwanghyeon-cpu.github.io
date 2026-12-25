@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "about": "KH Company 앱끼리 서로 소개하기 위한 목록. 앱과 웹은 이 파일을 읽어 '함께 쓰면 좋은 앱'을 보여 준다. 관리: kwanghyeon-cpu.github.io 저장소.",
   "developerPage": "https://play.google.com/store/apps/dev?id=5023880941396464177",
   "portfolio": "https://khcompany.app/",
@@ -45,6 +45,7 @@
     "geonneo": { "name": "건너건너", "category": "life", "tagline": "연락처만 허용하면 누가 누구와 아는 사이인지 인맥 지도로 그려 줘요.", "name_en": "Geonneo", "tagline_en": "Allow contacts and see who knows whom on a relationship map.", "package": "com.khcompany.geonneo", "public": true, "web": null, "icon": "https://khcompany.app/icons/geonneo.png" },
     "gyeongjo": { "name": "경조사 장부", "category": "memories", "tagline": "축의금·조의금, 누구에게 얼마 받고 보냈는지 바로 찾아 주는 경조사 기록장이에요.", "package": "com.khcompany.gyeongjo", "public": false, "web": null, "icon": "https://khcompany.app/icons/gyeongjo.png" },
     "togethertown": { "name": "함께 짓는 도시", "category": "game", "tagline": "버튼 한 번이 전 세계가 함께 짓는 도시가 돼요. 원시시대부터 먼 미래까지 지켜보세요.", "name_en": "Together Town", "tagline_en": "Every tap helps the world build a city, from prehistory to the far future.", "package": "com.khcompany.togethertown", "public": false, "web": "https://together-town.khcompany.workers.dev/", "icon": "https://khcompany.app/icons/togethertown.png" },
+    "waratlas": { "name": "지도로 보는 한국사", "category": "fun", "tagline": "고조선부터 6·25 전쟁까지, 입체 지도에서 막대를 밀며 영토와 전쟁의 흐름을 봐요.", "name_en": "Korea War Atlas", "tagline_en": "Slide through Korea's wars and borders, from Gojoseon to 1953, on a 3D map.", "package": "com.khcompany.waratlas", "public": false, "web": null, "icon": "https://khcompany.app/icons/waratlas.png" },
     "dreamtarot": { "name": "꿈결 타로", "category": "fun", "tagline": "타로 카드를 뽑거나 간밤의 꿈을 적으면 AI가 다정하게 풀이해 줘요.", "name_en": "Dream Tarot", "tagline_en": "Draw tarot cards and explore your dreams with warm, easy-to-read AI readings.", "package": "com.khcompany.dreamtarot", "public": false, "web": "https://dreamtarot.khcompany.app/", "icon": "https://khcompany.app/icons/dreamtarot.png" },
     "wheretomeet": { "name": "어디서볼까", "category": "life", "tagline": "인원·예산·룸 조건으로 모임 장소를 찾고, 다녀온 곳은 내 평가로 기억해요.", "package": "com.khcompany.wheretomeet", "public": true, "web": null, "icon": "https://khcompany.app/icons/wheretomeet.png" }
   },
